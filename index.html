@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صدقة جارية</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri&display=swap');
+body{
+    font-family:'Amiri',serif;
+    background:#f2f6f4;
+    margin:0;
+}
+.box{
+    max-width:700px;
+    margin:60px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+h1{text-align:center;color:#2f8f6b;}
+input,button{
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    border-radius:8px;
+    margin-top:10px;
+}
+button{
+    background:#2f8f6b;
+    color:#fff;
+    border:none;
+}
+.content{display:none;margin-top:25px;}
+.ayah{font-size:22px;line-height:2.2;}
+.dua{
+    background:#f0faf6;
+    padding:20px;
+    border-right:5px solid #2f8f6b;
+    font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>صدقة جارية</h1>
+    <input id="name" placeholder="اسم المتوفّى">
+    <button onclick="start()">إنشاء رابط القراءة</button>
+
+    <div class="content" id="content">
+        <div class="ayah">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>
+            الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ<br>
+            الرَّحْمَٰنِ الرَّحِيمِ<br>
+            مَالِكِ يَوْمِ الدِّينِ<br>
+            إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ<br>
+            اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ<br>
+            صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ
+        </div>
+        <div class="dua" id="dua"></div>
+    </div>
+</div>
+
+<script>
+function start(n=null){
+    const name=n||document.getElementById("name").value.trim();
+    if(!name){alert("اكتب الاسم");return;}
+    document.getElementById("content").style.display="block";
+    document.getElementById("dua").innerHTML=
+    `اللهم اغفر لـ <strong>${name}</strong> وارحمه وعافه واعفُ عنه`;
+}
+
+const p=new URLSearchParams(location.search).get("name");
+if(p) start(p);
+</script>
+
+</body>
+</html>
